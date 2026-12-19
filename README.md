@@ -1,68 +1,51 @@
-<div align="center">
-  <p>
-    <a href="https://maizzle.com" target="_blank">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://github.com/maizzle/maizzle/raw/master/.github/logo-dark.svg">
-        <img alt="Maizzle Starter" src="https://github.com/maizzle/maizzle/raw/master/.github/logo-light.svg" width="300" height="225" style="max-width: 100%;">
-      </picture>
-    </a>
-  </p>
-  <p>Quickly build HTML emails with utility-first CSS</p>
-<div>
+# Deschutes Design Group Email Template
 
-  [![Version][npm-version-shield]][npm]
-  [![Build][github-ci-shield]][github-ci]
-  [![Downloads][npm-stats-shield]][npm-stats]
-  [![License][license-shield]][license]
+The HTML template used for all Deschutes Design Group LLC transactional emails. It is built with [Maizzle](https://maizzle.com) and Tailwind CSS, and is based on the [Maizzle Starter](https://github.com/maizzle/maizzle) by Cosmin Popovici.
 
-  </div>
-</div>
+## Structure
+
+| Path                               | Description                                                       |
+| ---------------------------------- | ----------------------------------------------------------------- |
+| `src/templates/transactional.html` | The transactional email template                                  |
+| `src/layouts/main.html`            | The base HTML layout that wraps every template                    |
+| `src/components/`                  | Reusable components: button, divider, spacer, `v-fill`, `v-image` |
+| `src/css/`                         | Tailwind entry point, email resets, and utilities                 |
+| `config.js`                        | Development build settings (output to `build_local/`)             |
+| `config.production.js`             | Production build settings: inlined, purged, and prettified CSS    |
+| `build_production/`                | The compiled, production-ready HTML                               |
 
 ## Getting Started
 
-Clone this starter:
-
-```bash
-npx degit maizzle/maizzle my-project
-```
+Requires [Node.js](https://nodejs.org/) and npm.
 
 Install dependencies:
 
-```
-cd my-project
-
+```bash
 npm install
 ```
 
-Start local development:
+Start local development with live reload:
 
-```
+```bash
 npm run dev
 ```
 
-Build emails for production:
+Build the emails for production:
 
-```
+```bash
 npm run build
 ```
 
-## Documentation
+The compiled HTML is written to `build_production/`. Copy `build_production/transactional.html` into the system that sends the email, and replace the placeholder greeting and "Content Here" text with your message.
 
-Maizzle documentation is available at https://maizzle.com
+## Customizing
 
-## Issues
+Edit `src/templates/transactional.html` to change the content, and the files in `src/components/` and `src/layouts/` to change shared markup. Styling uses Tailwind utility classes, configured in `tailwind.config.js`. See the [Maizzle documentation](https://maizzle.com/docs) for details on templates, components, and build options.
 
-Please open all issues in the [framework repository](https://github.com/maizzle/framework).
+## Credits
+
+This template is based on the [Maizzle Starter](https://github.com/maizzle/maizzle) by [Cosmin Popovici](https://github.com/cossssmin). Maizzle framework issues should be reported in the [framework repository](https://github.com/maizzle/framework).
 
 ## License
 
-The Maizzle framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-
-[npm]: https://www.npmjs.com/package/@maizzle/framework
-[npm-stats]: https://npm-stat.com/charts.html?package=%40maizzle%2Fframework&from=2019-03-27
-[npm-version-shield]: https://img.shields.io/npm/v/@maizzle/framework.svg
-[npm-stats-shield]: https://img.shields.io/npm/dt/@maizzle/framework.svg?color=6875f5
-[github-ci]: https://github.com/maizzle/framework/actions
-[github-ci-shield]: https://github.com/maizzle/framework/actions/workflows/nodejs.yml/badge.svg
-[license]: ./LICENSE
-[license-shield]: https://img.shields.io/npm/l/@maizzle/framework.svg?color=0e9f6e
+This template is open-source software licensed under the [MIT License](LICENSE). The original Maizzle Starter is copyright Cosmin Popovici.
